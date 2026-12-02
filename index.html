@@ -438,8 +438,769 @@
     .access-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
 
-  function resetCaptcha() {
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 24px;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(139, 0, 0, 0.65);
+      background: var(--bg-surface-hover);
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(139, 0, 0, 0.2);
+      color: #ff6b6b;
+      margin-bottom: 12px;
+    }
+
+    .card-tag.purple {
+      background: rgba(88, 28, 229, 0.2);
+      color: #a78bfa;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+    }
+
+    .cmd-box {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.92rem;
+      color: #fff;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    .cmd-box:hover {
+      border-color: var(--accent-red);
+    }
+
+    .copy-hint {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      color: #fff;
+      border-color: var(--border-hover);
+    }
+
+    .filter-btn.active {
+      background: var(--accent-red);
+      border-color: var(--accent-red);
+      color: #fff;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .menu-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .menu-item:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hover);
+    }
+
+    .menu-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .menu-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .menu-price {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.92rem;
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--gold);
+      padding: 4px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .menu-desc {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .reviews-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 820px) {
+      .reviews-layout {
+        grid-template-columns: 360px 1fr;
+        align-items: start;
+      }
+    }
+
+    .review-form-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    @media (min-width: 820px) {
+      .review-form-card {
+        position: sticky;
+        top: 84px;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .nick-preview-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar-preview {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .form-control {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent-purple);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 92px;
+    }
+
+    .star-picker {
+      display: flex;
+      gap: 6px;
+    }
+
+    .star-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 1.25rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: transform 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .star-btn.active {
+      color: var(--gold);
+      border-color: rgba(245, 158, 11, 0.5);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .star-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .reviews-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-anchor: none;
+    }
+
+    .review-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 20px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .review-card.just-added {
+      animation: fadeUp 0.32s ease both;
+    }
+
+    .review-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    .review-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .review-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: #1a1a1a;
+      flex-shrink: 0;
+    }
+
+    .review-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .review-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .review-stars {
+      color: var(--gold);
+      letter-spacing: 1px;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    .review-text {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      overflow-wrap: anywhere;
+    }
+
+    .review-footer {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .ordered-badge {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 3px 9px;
+      border-radius: 6px;
+      color: var(--text-secondary);
+    }
+
+    .delete-review-btn {
+      background: transparent;
+      border: none;
+      color: #ef4444;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+
+    .delete-review-btn:hover {
+      text-decoration: underline;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .toast {
+      position: fixed;
+      top: 74px;
+      left: 50%;
+      transform: translate(-50%, -24px);
+      background: #161616;
+      border: 1px solid var(--accent-red);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+      padding: 32px 20px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    body:not(.authenticated) > .ambient-bg,
+    body:not(.authenticated) > header,
+    body:not(.authenticated) > main,
+    body:not(.authenticated) > footer,
+    body:not(.authenticated) > #toast { visibility: hidden; }
+    #authScreen {
+      position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center;
+      justify-content: center; padding: 22px; overflow-y: auto;
+      background: radial-gradient(circle at 20% 10%, rgba(139,0,0,.22), transparent 38%),
+                  radial-gradient(circle at 85% 80%, rgba(88,28,229,.20), transparent 38%), #050505;
+    }
+    body.authenticated #authScreen { display: none; }
+    .auth-card { width: min(100%, 440px); background: rgba(17,17,17,.96); border: 1px solid #292929;
+      border-radius: 20px; padding: 28px; box-shadow: 0 24px 90px rgba(0,0,0,.55); }
+    .auth-brand { text-align:center; margin-bottom: 22px; }
+    .auth-brand .brand-badge { margin-bottom: 14px; }
+    .auth-brand h1 { font-size: 1.65rem; line-height:1.2; margin-bottom:8px; }
+    .auth-brand p { color: var(--text-secondary); font-size:.9rem; }
+    .auth-tabs { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:20px; }
+    .auth-tab { border:1px solid var(--border-subtle); background:#090909; color:var(--text-secondary); padding:10px; border-radius:9px; font-weight:700; cursor:pointer; }
+    .auth-tab.active { background:var(--accent-red); border-color:var(--accent-red); color:#fff; }
+    .auth-form .form-group { margin-bottom:14px; }
+    .auth-form label { display:block; color:var(--text-secondary); font-size:.84rem; font-weight:600; margin-bottom:6px; }
+    .auth-form input { width:100%; background:#090909; color:#fff; border:1px solid #303030; border-radius:10px; padding:12px 13px; font:inherit; outline:none; }
+    .auth-form input:focus { border-color:var(--accent-purple); }
+    .auth-submit { width:100%; min-width:0; margin-top:14px; }
+    .auth-links { display:flex; justify-content:space-between; gap:12px; margin-top:16px; flex-wrap:wrap; }
+    .auth-link { border:0; background:none; color:#b69aff; cursor:pointer; font:inherit; font-size:.86rem; text-decoration:underline; }
+    #authMessage { min-height:22px; margin-top:12px; color:#fca5a5; font-size:.86rem; text-align:center; }
+    #turnstileBox { display:flex; justify-content:center; margin:14px 0 2px; min-height:65px; overflow:hidden; }
+    #adminPanel { display:none; }
+    #adminPanel.open { display:block; }
+    .admin-review-row { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--border-subtle); }
+    .admin-review-row:last-child { border-bottom:0; }
+    .admin-review-info { min-width:0; overflow-wrap:anywhere; }
+    .admin-review-info strong { display:block; }
+    .admin-review-info small { color:var(--text-muted); }
+    .admin-delete { flex-shrink:0; border:1px solid #7f1d1d; background:#2a0b0b; color:#fca5a5; border-radius:8px; padding:8px 11px; cursor:pointer; }
+    @media(max-width:480px) { .auth-card { padding:22px 18px; } .admin-review-row { align-items:flex-start; } }
+  </style>
+</head>
+<body>
+
+  <div id="authScreen">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div><span class="brand-badge">MINECORE.CZ</span></div>
+        <h1>Hospoda U Františka</h1>
+        <p>Přihlas se pomocí svého Minecraft účtu.</p>
+      </div>
+      <div class="auth-tabs" id="authTabs">
+        <button type="button" class="auth-tab active" data-auth-mode="login">Přihlášení</button>
+        <button type="button" class="auth-tab" data-auth-mode="register">Registrace</button>
+      </div>
+      <form id="loginForm" class="auth-form">
+        <div class="form-group"><label for="loginNick">Minecraft nick</label><input id="loginNick" autocomplete="username" minlength="3" maxlength="16" required placeholder="Např. BagetaMC"></div>
+        <div class="form-group"><label for="loginEmail">E-mail</label><input id="loginEmail" type="email" autocomplete="email" required placeholder="tvuj@email.cz"></div>
+        <div class="form-group"><label for="loginPassword">Heslo</label><input id="loginPassword" type="password" autocomplete="current-password" required minlength="8" placeholder="Tvoje heslo"></div>
+        <button class="btn-pill btn-red auth-submit" type="submit">Přihlásit se</button>
+      </form>
+      <form id="registerForm" class="auth-form" hidden>
+        <div class="form-group"><label for="registerNick">Minecraft nick</label><input id="registerNick" autocomplete="username" minlength="3" maxlength="16" pattern="[A-Za-z0-9_]{3,16}" required placeholder="Např. BagetaMC"></div>
+        <div class="form-group"><label for="registerEmail">E-mail</label><input id="registerEmail" type="email" autocomplete="email" required placeholder="tvuj@email.cz"></div>
+        <div class="form-group"><label for="registerPassword">Heslo (min. 8 znaků)</label><input id="registerPassword" type="password" autocomplete="new-password" minlength="8" required></div>
+        <div class="form-group"><label for="registerPassword2">Potvrzení hesla</label><input id="registerPassword2" type="password" autocomplete="new-password" minlength="8" required></div>
+        <button class="btn-pill btn-red auth-submit" type="submit">Vytvořit účet</button>
+      </form>
+      <form id="recoveryForm" class="auth-form" hidden>
+        <div class="form-group"><label for="recoveryEmail">E-mail účtu</label><input id="recoveryEmail" type="email" autocomplete="email" required placeholder="tvuj@email.cz"></div>
+        <button class="btn-pill btn-red auth-submit" type="submit">Poslat odkaz pro obnovu</button>
+      </form>
+      <form id="newPasswordForm" class="auth-form" hidden>
+        <div class="form-group"><label for="newPassword">Nové heslo</label><input id="newPassword" type="password" minlength="8" required autocomplete="new-password"></div>
+        <div class="form-group"><label for="newPassword2">Potvrzení nového hesla</label><input id="newPassword2" type="password" minlength="8" required autocomplete="new-password"></div>
+        <button class="btn-pill btn-red auth-submit" type="submit">Uložit nové heslo</button>
+      </form>
+      <div id="turnstileBox"></div>
+      <div class="auth-links">
+        <button type="button" class="auth-link" id="forgotPasswordBtn">Zapomenuté heslo?</button>
+        <button type="button" class="auth-link" id="backToLoginBtn" hidden>Zpět na přihlášení</button>
+      </div>
+      <div id="authMessage" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow-orb red"></div>
+    <div class="glow-orb purple"></div>
+    <div class="particles" id="particlesContainer"></div>
+  </div>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand-badge">MINECORE.CZ</a>
+      <div class="nav-actions">
+        <button class="icon-btn" id="searchToggleBtn" title="Hledat v nabídce nebo recenzích" aria-label="Hledat">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button class="icon-btn" id="adminToggleBtn" title="Admin panel" aria-label="Admin panel" hidden style="width:auto;padding:0 10px;font-size:.8rem;">ADMIN</button>
+        <button class="icon-btn" id="logoutBtn" title="Odhlásit se" aria-label="Odhlásit se" style="width:auto;padding:0 10px;font-size:.8rem;">Odhlásit</button>
+        <button class="icon-btn" id="menuToggleBtn" title="Menu" aria-label="Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="search-bar-wrap" id="searchBarWrap">
+      <input type="text" id="globalSearchInput" class="search-input" placeholder="Hledat položku v nabídce nebo přezdívku v recenzích..." />
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <nav>
+        <a href="#jak-se-dostat">Jak se k nám dostat</a>
+        <a href="#nabidka">Nabídka ChestShopu</a>
+        <a href="#recenze">Kniha hostů (Recenze)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="margin-top: 0;">
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        <span>Otevřeno 24/7 • Domácí výroba</span>
+      </div>
+
+      <h1>Hospoda U Františka</h1>
+      <p class="subtitle">
+        Hospoda na Survivalu serveru Minecore.cz s nabídkou domácích alkoholických nápojů. Celý sortiment je vlastní výroby a dostupný v ChestShopech.
+      </p>
+
+      <div class="hero-buttons">
+        <button type="button" class="btn-pill btn-red" onclick="copyText('/pwarp hospoda', 'Příkaz /pwarp hospoda byl zkopírován!')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>/pwarp hospoda</span>
+        </button>
+
+        <a href="#recenze" class="btn-pill btn-purple">
+          <span>Napsat recenzi</span>
+        </a>
+      </div>
+
+      <div class="quick-stats">
+        <div class="stat-box">
+          <div class="stat-value" id="avgRatingStat">4.9 / 5 ★</div>
+          <div class="stat-label" id="totalReviewsStat">Hodnocení štamgastů</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">24/7</div>
+          <div class="stat-label">Domácí výroba</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">play.minecore.cz</div>
+          <div class="stat-label">Herní svět Survival</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="jak-se-dostat" class="reveal">
+      <div class="section-header">
+        <h2>Jak se k nám dostat</h2>
+        <p>Připoj se na server a teleportuj se přímo před vchod hospody.</p>
+      </div>
+
+      <div class="access-grid">
+        <div class="card">
+          <span class="card-tag">1. Krok</span>
+          <h3>Připoj se na Minecore.cz</h3>
+          <p>Otevři Minecraft na aktuální verzi, přidej si server do seznamu a přejdi na herní režim <strong>Survival</strong>.</p>
+          <div class="cmd-box" onclick="copyText('play.minecore.cz', 'IP adresa play.minecore.cz zkopírována!')">
+            <span>play.minecore.cz</span>
+            <span class="copy-hint">Kopírovat IP</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="card-tag purple">2. Krok</span>
+          <h3>Použij hráčský warp</h3>
+          <p>Příkaz pro teleportaci do hospody. Uvnitř jsou označené truhly s nabídkou domácích nápojů.</p>
+          <div class="cmd-box" onclick="copyText('/pwarp hospoda', 'Příkaz /pwarp hospoda zkopírován!')">
+            <span>/pwarp hospoda</span>
+            <span class="copy-hint">Kopírovat příkaz</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="card-tag">Samoobsluha 24/7</span>
+          <h3>ChestShopy</h3>
+          <p>Sortiment domácí výroby je uložený v označených truhlách a prodávaný přes <strong>ChestShopy</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="nabidka" class="reveal">
+      <div class="section-header">
+        <h2>Nabídka domácí výroby</h2>
+        <p>Alkoholické nápoje vlastní výroby dostupné v ChestShopech.</p>
+      </div>
+
+      <div class="filter-pills" id="menuFilters">
+        <button type="button" class="filter-btn active" data-cat="all">Celá nabídka</button>
+        <button type="button" class="filter-btn" data-cat="likery">Likéry</button>
+        <button type="button" class="filter-btn" data-cat="piva">Piva</button>
+        <button type="button" class="filter-btn" data-cat="medoviny">Medoviny</button>
+        <button type="button" class="filter-btn" data-cat="ostatni">Ostatní</button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <section id="recenze" class="reveal">
+      <div class="section-header">
+        <h2>Kniha hostů</h2>
+        <p>Byl jsi u Františka? Zanech ostatním hráčům krátké hodnocení.</p>
+      </div>
+
+      <div class="reviews-layout">
+        <div class="review-form-card">
+          <h3 style="margin-bottom: 16px; font-size: 1.15rem;">Přidat recenzi</h3>
+          <form id="reviewForm">
+            <div class="form-group">
+              <label for="playerNick">Tvůj nick ve hře</label>
+              <div class="nick-preview-row">
+                <img id="nickAvatarPreview" class="avatar-preview" src="https://mc-heads.net/avatar/Steve/64" alt="Skin" />
+                <input type="text" id="playerNick" class="form-control" placeholder="Např. FrantisekCZ" required minlength="3" maxlength="16" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Hodnocení</label>
+              <div class="star-picker" id="starPicker">
+                <button type="button" class="star-btn active" data-val="1">★</button>
+                <button type="button" class="star-btn active" data-val="2">★</button>
+                <button type="button" class="star-btn active" data-val="3">★</button>
+                <button type="button" class="star-btn active" data-val="4">★</button>
+                <button type="button" class="star-btn active" data-val="5">★</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="orderedItem">Který nápoj hodnotíš?</label>
+              <select id="orderedItem" class="form-control"></select>
+            </div>
+
+            <div class="form-group">
+              <label for="reviewComment">Tvoje hodnocení</label>
+              <textarea id="reviewComment" class="form-control" placeholder="Napiš krátké hodnocení..." required maxlength="280"></textarea>
+            </div>
+
+            <button type="submit" class="btn-pill btn-red" style="width: 100%;">
+              Odeslat hodnocení
+            </button>
+          </form>
+        </div>
+
+        <div>
+          <div class="filter-pills" style="justify-content: flex-start; margin-bottom: 16px;" id="reviewFilters">
+            <button type="button" class="filter-btn active" data-stars="all">Všechny recenze</button>
+            <button type="button" class="filter-btn" data-stars="5">5 ★</button>
+            <button type="button" class="filter-btn" data-stars="4">4 ★</button>
+            <button type="button" class="filter-btn" data-stars="3">3 ★ a méně</button>
+          </div>
+          <div class="reviews-list" id="reviewsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="adminPanel" class="reveal">
+      <div class="section-header">
+        <h2>Admin panel</h2>
+        <p>Správa recenzí. Mazání je povoleno pouze účtu s administrátorskou rolí v Supabase.</p>
+      </div>
+      <div class="card" id="adminReviewsList">Načítání administrace…</div>
+    </section>
+  </main>
+
+  <footer>
+    Hospoda U Františka • Komunitní stavba na serveru Minecore.cz (<code>/pwarp hospoda</code>)
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+
+const SUPABASE_URL = 'https://lrtkrgwzxfcjvafljnrk.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_rIYu_uvo9LyqDpeWA0cLPQ_qDG-EFa7';
+const TURNSTILE_SITE_KEY = '0x4AAAAAAGQU9YpVvjag84Wp';
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+});
+let captchaToken = null;
+let turnstileWidgetId = null;
+let currentSession = null;
+let currentNickname = '';
+let isAdmin = false;
+let authMode = 'login';
+
+function authMessage(message, success = false) {
+  const el = document.getElementById('authMessage');
+  el.textContent = message || '';
+  el.style.color = success ? '#86efac' : '#fca5a5';
+}
+
+function setAuthMode(mode) {
+  authMode = mode;
+  document.getElementById('loginForm').hidden = mode !== 'login';
+  document.getElementById('registerForm').hidden = mode !== 'register';
+  document.getElementById('recoveryForm').hidden = mode !== 'recovery';
+  document.getElementById('newPasswordForm').hidden = mode !== 'newPassword';
+  document.getElementById('authTabs').hidden = mode === 'recovery' || mode === 'newPassword';
+  document.getElementById('forgotPasswordBtn').hidden = mode !== 'login';
+  document.getElementById('backToLoginBtn').hidden = mode === 'login';
+  document.querySelectorAll('[data-auth-mode]').forEach(btn => btn.classList.toggle('active', btn.dataset.authMode === mode));
+  authMessage('');
+  if (turnstileWidgetId !== null && window.turnstile) {
+    captchaToken = null;
+    try { window.turnstile.reset(turnstileWidgetId); } catch (_) {}
+  }
+}
+
+function initTurnstile() {
+  if (!window.turnstile || turnstileWidgetId !== null) return;
+  turnstileWidgetId = window.turnstile.render('#turnstileBox', {
+    sitekey: TURNSTILE_SITE_KEY,
+    theme: 'dark',
+    callback: token => { captchaToken = token; },
+    'expired-callback': () => { captchaToken = null; },
+    'error-callback': () => { captchaToken = null; authMessage('CAPTCHA se nepodařilo načíst. Obnov stránku.'); }
+  });
+}
+
+function consumeCaptcha() {
+  if (!captchaToken) throw new Error('Nejdřív dokonči ověření CAPTCHA.');
+  const token = captchaToken;
+  captchaToken = null;
+  return token;
+}
+
+function resetCaptcha() {
   captchaToken = null;
   if (turnstileWidgetId !== null && window.turnstile) {
     try { window.turnstile.reset(turnstileWidgetId); } catch (_) {}
